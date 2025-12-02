@@ -10,6 +10,8 @@ import datetime
 import time
 import numpy as np
 import fire
+from pathlib import Path
+
 
 '''
 Winter Guerra <winterg@mit.edu>
@@ -33,7 +35,9 @@ def compressLosslessVideo(input_folder, file_extension, output_folder=None):
     output_folder = output_folder.replace(".", "")
 
     # Make sure that output folder exists
-    process = subprocess.Popen("mkdir -p "+output_folder, shell=True)
+    # process = subprocess.Popen("mkdir -p "+output_folder, shell=True)
+    Path(output_folder).mkdir(parents=True, exist_ok=True)
+
     process.wait()
 
     # Find all raw image files in folder.
@@ -130,7 +134,9 @@ def compressVideoTarball(input_folder, file_extension, output_folder=None):
     output_folder = output_folder.replace(".", "")
 
     # Make sure that output folder exists
-    process = subprocess.Popen("mkdir -p "+output_folder, shell=True)
+    # process = subprocess.Popen("mkdir -p "+output_folder, shell=True)
+    Path(output_folder).mkdir(parents=True, exist_ok=True)
+
     process.wait()
 
     # Find all raw image files in folder.

@@ -10,6 +10,7 @@
 
 import numpy as np
 import fire, os
+from pathlib import Path
 
 
 rgbCameraList = ["Camera_Left_RGB", "Camera_Down_RGB"]
@@ -126,8 +127,10 @@ def main(datasetLocation, dryrun=True):
     datasetLocation = os.path.realpath(datasetLocation)
     renderFolders = [ f.parent for f in Path(datasetLocation).glob('**/120hzTimestamps.csv')]
 
-    ( passed, failedRGBSeg, failedDepth, failedOther ) = [ checkRender() ]
-
+    # Process each render folder
+    for folder in renderFolders:
+        checkRender(str(folder), dryrun=dryrun)
+        
 if __name__ == '__main__':
       fire.Fire(checkRender)
 
